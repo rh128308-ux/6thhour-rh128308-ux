@@ -62,7 +62,9 @@ print(o)
 
 #9. Create a variable that asks the user for an integer and an empty integer variable.
 
+
 f = int(input("Enter a number"))
+
 empint = 0
 
 #10. Create a loop with a range from 1 to the number the user input. Use the loop to find the

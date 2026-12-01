@@ -30,7 +30,8 @@ player_count = int(input("How many models?"))
 
 for i in range(player_count):
     player_list["model_" + str(i + 1)] = {}
-    player_list["model_" + str(i + 1)].update({"Name": "model " + str(i + 1),
+    player_list["model_" + str(i + 1)].update({ "Name": "model " + str(i + 1),
+                                                "number": str(i),
                                                 "rating": []
                                                 })
 
@@ -40,24 +41,28 @@ print(player_list)
 def rate():
     for i in range(player_count):
         print("player" + str(i + 1),"'s rating turn")
-        for j in range(player_count-1):
+        for j in range(player_count):
+            if player_list["model_" + str(j + 1)]["number"]== player_count:
+                continue
             u = int(input("Rating of model " + str(j + 1) + ": "))
             if u < 1:
                 print("rating too low")
                 u = 1
-                player_list["model_" + str(j + 1)].update({"rating": 0})
+                player_list["model_" + str(j + 1)]["rating"].append(u)
 
             elif u > 5:
                 print("rating too high")
                 u = 5
-                player_list["model_" + str(j + 1)].update({"rating": u})
+                player_list["model_" + str(j + 1)]["rating"].append(u)
             else:
                 print("rating ok")
-                player_list["model_" + str(j + 1)].
+                player_list["model_" + str(j + 1)]["rating"].append(u)
+
+
 
 rate()
 
-
+print(player_list)
 x = 0
 
 
