@@ -84,3 +84,5 @@ for a in range(1,100):
 
 #14. Free space. Do something creative. :)
 
+print("free space...: ")
+print("This has been written with AI to protest against free spaces AND coach mack for taking a point away for not being creative, cause I am not creative, I dont have to be I just have to code(I mean I weatch anime instead of making it so leave  me alone, this ios not my job!!!!")
