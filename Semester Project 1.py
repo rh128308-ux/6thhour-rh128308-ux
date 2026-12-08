@@ -12,6 +12,8 @@ import random, time
 #characters and some of the enemies they may face, and are tasked with making an early prototype
 #of one of the party members fighting against an enemy until one of them hits zero HP (dies).
 
+print("A","\u03B4")
+
 partyDict = {
     "Laezel" : {
         "HP" : 48,
@@ -286,5 +288,4 @@ def fight():
 
 fight()
 
-
-time.sleep(2)
+print("\u2764 "),print("A","\u03B4"),print("\u2764 ")
