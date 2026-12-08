@@ -152,6 +152,7 @@ def monste_attackdamage_crit():
     global villaindmg, partyDict, enemyDict
     villaindmg = enemyDict[villain]["Damage"] * 2
     partyDict[hero]["HP"] -= villaindmg
+    print("crit")
     print("villain delt:",villaindmg,"dmg")
     print("Hero HP is:", partyDict[hero]["HP"])
     print("Villain HP is:", enemyDict[villain]["HP"])
@@ -178,7 +179,6 @@ def villain_roll():
     print("villain rolls for attack")
     time.sleep(1)
     attack_roll = enemyDict[villain]["AtkMod"] + random.randint(1,20)
-
     if attack_roll - enemyDict[villain]["AtkMod"] == 20:
         monste_attackdamage_crit()
 
@@ -248,7 +248,7 @@ def hero_roll():
 
 
 def fight():
-    global villain_wins
+    global villain_wins, partyDict,enemyDict,hero_roll,villaindmg,villain_roll
     while partyDict[hero]["HP"] > 0 and enemyDict[villain]["HP"] > 0:
         if villain_wins == False:
             hero_roll()
@@ -256,14 +256,14 @@ def fight():
                 print("Hero HP is:", partyDict[hero]["HP"])
                 print("Villain HP is:", enemyDict[villain]["HP"])
                 print("Hero wins!")
-                break
+                exit()
             else:
                 villain_roll()
                 if partyDict[hero]["HP"] <= 0:
                     print("Hero HP is:", partyDict[hero]["HP"])
                     print("Villain HP is:", enemyDict[villain]["HP"])
                     print("villain wins!")
-                    break
+                    exit()
                 else:
                     continue
 
@@ -273,14 +273,14 @@ def fight():
                 print("Hero HP is:", partyDict[hero]["HP"])
                 print("Villain HP is:", enemyDict[villain]["HP"])
                 print("villain wins!")
-                break
+                exit()
             else:
                 hero_roll()
                 if enemyDict[villain]["HP"] <= 0:
                     print("Hero HP is:", partyDict[hero]["HP"])
                     print("Villain HP is:", enemyDict[villain]["HP"])
                     print("Hero wins!")
-                    break
+                    exit()
                 else:
                     continue
 
