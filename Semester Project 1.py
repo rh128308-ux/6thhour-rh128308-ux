@@ -11,8 +11,8 @@ import random, time
 #as its framework for gameplay. You have been given a basic dictionary of some of the main hero
 #characters and some of the enemies they may face, and are tasked with making an early prototype
 #of one of the party members fighting against an enemy until one of them hits zero HP (dies).
+print("\u2764 "),print("A","\u03B4"),print("\u2764 ")
 
-print("A","\u03B4")
 
 partyDict = {
     "Laezel" : {
@@ -82,6 +82,43 @@ enemyDict = {
         "Damage" : random.randint(1,10) + random.randint(1,10) + random.randint(1,8) + 4
     },
 }
+
+def villain_dmg_reroll():
+    global villaindmg,enemyDict
+
+    dragondmg= random.randint(1,10) + random.randint(1,10) + random.randint(1,8) + 4
+    enemyDict["Dragon"].update({"Damage" : dragondmg})
+
+    orcdmg = random.randint(1,12) + 3
+    enemyDict["Orc"].update({"Damage": orcdmg})
+
+    mindmg = random.randint(1,10) + random.randint(1,10) + 4
+    enemyDict["Mindflayer"].update({"Damage": mindmg})
+
+    trodmg = random.randint(1,6) + random.randint(1,6) + 4
+    enemyDict["Troll"].update({"Damage": trodmg})
+
+    Gobdmg = random.randint(1,6) + 2
+    enemyDict["Goblin"].update({"Damage": Gobdmg})
+
+
+def hero_dmg_reroll():
+    global herodmg, partyDict
+
+    Laezeldmg = random.randint(1,6) + random.randint(1,6) + 3
+    partyDict["Laezel"].update({"Damage": Laezeldmg})
+
+    Shadowdmg = random.randint(1,6) + 3
+    partyDict["Shadowheart"].update({"Damage": Shadowdmg})
+
+    Galedmg = random.randint(1,10) + random.randint(1,10)
+    partyDict["Gale"].update({"Damage": Galedmg})
+
+    Astariondmg = random.randint(1,8) + random.randint(1,6) + 4
+    partyDict["Astarion"].update({"Damage": Astariondmg})
+
+
+
 
 print("hello world")
 print("Baldur's Gate 3 (prototype)")
@@ -254,34 +291,42 @@ def fight():
     while partyDict[hero]["HP"] > 0 and enemyDict[villain]["HP"] > 0:
         if villain_wins == False:
             hero_roll()
+            hero_dmg_reroll()
             if enemyDict[villain]["HP"] <= 0:
                 print("Hero HP is:", partyDict[hero]["HP"])
                 print("Villain HP is:", enemyDict[villain]["HP"])
                 print("Hero wins!")
+                print("\u2764 "), print("A", "\u03B4"), print("\u2764 ")
                 exit()
             else:
                 villain_roll()
+                villain_dmg_reroll()
                 if partyDict[hero]["HP"] <= 0:
                     print("Hero HP is:", partyDict[hero]["HP"])
                     print("Villain HP is:", enemyDict[villain]["HP"])
                     print("villain wins!")
+                    print("\u2764 "), print("A", "\u03B4"), print("\u2764 ")
                     exit()
                 else:
                     continue
 
         else:
             villain_roll()
+            villain_dmg_reroll()
             if partyDict[hero]["HP"] <= 0:
                 print("Hero HP is:", partyDict[hero]["HP"])
                 print("Villain HP is:", enemyDict[villain]["HP"])
                 print("villain wins!")
+                print("\u2764 "), print("A", "\u03B4"), print("\u2764 ")
                 exit()
             else:
                 hero_roll()
+                hero_dmg_reroll()
                 if enemyDict[villain]["HP"] <= 0:
                     print("Hero HP is:", partyDict[hero]["HP"])
                     print("Villain HP is:", enemyDict[villain]["HP"])
                     print("Hero wins!")
+                    print("\u2764 "), print("A", "\u03B4"), print("\u2764 ")
                     exit()
                 else:
                     continue
@@ -289,3 +334,4 @@ def fight():
 fight()
 
 print("\u2764 "),print("A","\u03B4"),print("\u2764 ")
+print("A","\u03B4")
